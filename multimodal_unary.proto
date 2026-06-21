@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package multimodal;
+
+service GemmaUnaryService {
+
+  rpc TextToText(TextRequest)
+      returns (TextResponse);
+
+  rpc TextToImage(TextRequest)
+      returns (ImageResponse);
+
+  rpc ImageToText(ImageRequest)
+      returns (TextResponse);
+
+  rpc TextToAudio(TextRequest)
+      returns (AudioResponse);
+
+  rpc AudioToText(AudioRequest)
+      returns (TextResponse);
+
+  rpc TextToVideo(TextRequest)
+      returns (VideoResponse);
+
+  rpc VideoToText(VideoRequest)
+      returns (TextResponse);
+}
+
+message TextRequest {
+  string text = 1;
+}
+
+message TextResponse {
+  string text = 1;
+}
+
+message ImageRequest {
+  bytes image_bytes = 1;
+  string prompt = 2;
+}
+
+message ImageResponse {
+  bytes image_bytes = 1;
+}
+
+message AudioRequest {
+  bytes audio_data = 1;
+  int32 sampling_rate = 2;
+  string prompt = 3;
+}
+
+message AudioResponse {
+  bytes audio_data = 1;
+  int32 sampling_rate = 2;
+}
+
+message VideoRequest {
+  repeated bytes frames = 1;
+  string prompt = 2;
+}
+
+message VideoResponse {
+  repeated bytes frames = 1;
+}
